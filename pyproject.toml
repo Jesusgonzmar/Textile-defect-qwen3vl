@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "textile-defect"
+version = "0.1.0"
+description = "Clasificacion de defectos en tejidos (OK / NO_OK) con Qwen3-VL-2B y LoRA/DoRA, con evaluacion libre de fugas de datos | Textile defect classification (OK / NO_OK) with Qwen3-VL-2B and LoRA/DoRA, with leakage-free evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Jesusgonzmar" }]
+dependencies = [
+  "numpy", "pandas", "scikit-learn", "Pillow", "imagehash", "tqdm", "PyYAML",
+  "matplotlib", "torch", "transformers>=4.57", "accelerate>=0.30", "peft>=0.13", "optuna>=3.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+textile-audit = "textile_defect.data.audit_dataset:main"
+textile-splits = "textile_defect.data.splits:main"
+textile-build = "textile_defect.data.build_final_dataset:main"
+textile-verify-splits = "textile_defect.data.verify_splits:main"
+textile-prompts = "textile_defect.evaluation.prompt_validation:main"
+textile-optuna = "textile_defect.training.optuna_search:main"
+textile-final = "textile_defect.evaluation.final_evaluation:main"
+textile-errors = "textile_defect.evaluation.error_analysis:main"
+textile-report = "textile_defect.evaluation.report:main"
+textile-predict = "textile_defect.inference.predict:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 130
+src = ["src", "tests"]
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

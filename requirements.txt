@@ -1,0 +1,17 @@
+# Dependencias de ejecucion. La fuente de verdad es pyproject.toml; este archivo
+# existe para quien prefiera `pip install -r requirements.txt` (p.ej. en Colab).
+numpy
+pandas>=2.0
+scikit-learn>=1.1        # StratifiedGroupKFold requiere >=1.1
+pillow>=10.0
+imagehash>=4.3
+tqdm>=4.60
+pyyaml
+matplotlib
+transformers>=4.57       # Qwen3-VL requiere una version reciente
+accelerate>=0.30
+peft>=0.13               # use_dora=True requiere peft reciente
+optuna>=3.6
+
+# torch NO se fija aqui: Colab ya trae la version correcta preinstalada
+# para su GPU; instalar torch por pip encima puede romper la compatibilidad CUDA

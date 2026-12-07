@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Si usas este software, cita este trabajo como se indica a continuacion. / If you use this software, please cite it as below."
+title: "Deteccion de defectos en tejidos textiles con Qwen3-VL (LoRA/DoRA) / Textile defect detection with Qwen3-VL (LoRA/DoRA)"
+type: software
+version: 0.1.0
+date-released: 2026-12-06
+license: MIT
+authors:
+  # Sustituye el alias por tu nombre completo (family-names / given-names) / Replace the alias with your full name (family-names / given-names)
+  - alias: "Jesusgonzmar"
+repository-code: "https://github.com/Jesusgonzmar/textile-defect-qwen3vl"
+keywords:
+  - vision-language model
+  - LoRA
+  - DoRA
+  - defect detection
+  - textile

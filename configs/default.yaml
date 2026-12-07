@@ -1,0 +1,64 @@
+# Configuracion por defecto. Todas las claves son opcionales: las que falten
+# caen en los valores incorporados en src/textile_defect/config.py.
+# Para usar otra: export TEXTILE_DEFECT_CONFIG=ruta/a/mi.yaml
+seed: 42
+
+model:
+  id: Qwen/Qwen3-VL-2B-Instruct
+  # float16, NO bfloat16: una T4 gratuita de Colab (arquitectura Turing) no tiene
+  # aceleracion por Tensor Core para bfloat16 (solo las GPUs Ampere+). Confirmado
+  # en la practica: una ejecucion en bfloat16 sobre T4 fue ~10-20x mas lenta que
+  # la misma en float16 (un trial paso de 1.5h casi "colgado" a ~40 min normales),
+  # sin NaN en la perdida tras el cambio. Pon bfloat16 solo en una GPU Ampere+
+  # (A100, L4, RTX 30/40, H100).
+  dtype: float16
+
+paths:
+  raw_dir: data/raw
+  manifest: data/processed/manifest.csv
+  duplicate_clusters: data/processed/near_duplicate_clusters.json
+  processed_images: data/processed/images
+  splits_dir: data/splits
+  dataset_json: data/final/dataset.json
+  optuna_db: models/optuna_study.db
+  optuna_trials: models/optuna_trials
+  final_checkpoint: models/final_model
+  reports_dir: reports
+
+audit:
+  class_folders: {ok: OK, no_ok: NO_OK}   # carpeta dentro de data/raw -> etiqueta
+  duplicate_hash_distance: 5               # distancia de Hamming phash <= 5 => casi-duplicado
+  valid_extensions: [".jpg", ".jpeg", ".png", ".bmp"]
+
+splits:
+  n_test_splits: 5      # 1 de cada 5 => ~20% para test
+  n_cv_folds: 5
+
+preprocess:
+  max_long_side: 1280   # nunca se agranda una imagen mas pequena
+  jpeg_quality: 90
+
+prompt_validation:
+  n_sample_per_class: 60
+  n_cv_folds: 5
+
+training:
+  lr_lora: 2.0e-4
+  lr_head: 5.0e-4
+  max_epochs: 10
+  patience: 3
+  batch_size: 2          # 4 se quedo sin memoria en una T4 de 16GB (ejecucion real)
+  grad_accum_steps: 1    # >1 simula un batch mayor sin mas VRAM (opt-in)
+  max_grad_norm: null    # null = sin recorte de gradiente (comportamiento original)
+
+optuna:
+  n_trials: 8            # punto de partida conservador: ajustalo tras medir el tiempo real
+  max_epochs: 8
+  patience: 2
+  study_name: textile_defect_qwen3vl
+
+final:
+  val_fraction: 0.12     # solo para el early-stopping de la tanda final
+  max_epochs: 15
+  patience: 3
+  test_batch_size: 4
