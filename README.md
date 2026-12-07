@@ -1,4 +1,4 @@
-# Deteccion de defectos en tejidos textiles con Qwen3-VL-2B
+# Detección de defectos en tejidos textiles con Qwen3-VL-2B
 
 [![CI](https://github.com/Jesusgonzmar/textile-defect-qwen3vl/actions/workflows/ci.yml/badge.svg)](https://github.com/Jesusgonzmar/textile-defect-qwen3vl/actions/workflows/ci.yml)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
@@ -7,9 +7,9 @@
 **Idiomas / Languages:** Español (este archivo) · [English (UK)](README.en.md)
 
 Trabajo de Fin de Grado: clasificacion binaria (**OK / NO_OK**) de fotografias de
-tejidos industriales mediante fine-tuning con **LoRA/DoRA** de un modelo de vision y
-lenguaje (**Qwen3-VL-2B-Instruct**), con seleccion de hiperparametros con **Optuna**,
-**validacion cruzada estratificada y consciente de grupos** y **early stopping**, todo
+tejidos industriales mediante fine-tuning con **LoRA/DoRA** de un modelo de visión y
+lenguaje (**Qwen3-VL-2B-Instruct**), con selección de hiperparametros con **Optuna**,
+**validación cruzada estratificada y consciente de grupos** y **early stopping**, todo
 ejecutable en la **T4 gratuita de Google Colab**.
 
 > El objetivo del repositorio no es solo una cifra, sino que la cifra sea **creible**:
@@ -18,7 +18,7 @@ ejecutable en la **T4 gratuita de Google Colab**.
 
 ## Decisiones de diseno clave
 
-| Decision | Motivo |
+| Decisión | Motivo |
 |---|---|
 | El veredicto sale de un **cabezal lineal sobre el hidden state** del ultimo token, nunca de texto generado | Salida determinista y calibrable; el texto de un LLM no es un clasificador fiable |
 | `padding_side="left"` | Garantiza que la posicion `[-1]` sea siempre el ultimo token real de cada muestra |
@@ -61,7 +61,7 @@ Los datos (`data/raw`, `data/processed`), los checkpoints (`models/`) **no** est
 - [x] Fase 7 - Reentrenamiento final y evaluacion unica sobre test
 - [x] Fase 8 - Analisis de errores
 - [x] Fase 9 - Inferencia + explicacion opcional desacoplada
-- [ ] **Ejecucion completa sobre el dataset real y resultados finales** (pendiente)
+- [ ] **Ejecución completa sobre el dataset real y resultados finales** (pendiente)
 
 ## Instalacion
 
