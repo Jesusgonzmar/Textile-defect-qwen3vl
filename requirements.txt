@@ -1,7 +1,7 @@
 # Dependencias de ejecucion. La fuente de verdad es pyproject.toml; este archivo
 # existe para quien prefiera `pip install -r requirements.txt` (p.ej. en Colab).
 numpy
-pandas>=2.0
+pandas>=2.3.3
 scikit-learn>=1.1        # StratifiedGroupKFold requiere >=1.1
 pillow>=10.0
 imagehash>=4.3
