@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Solo se vigilan las acciones de GitHub Actions / Only GitHub Actions are monitored.
+  # Las dependencias de Python usan cotas minimas (>=) y no versiones fijas: Dependabot
+  # solo generaria PRs ruidosas que suben esas cotas.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns: ["*"]
