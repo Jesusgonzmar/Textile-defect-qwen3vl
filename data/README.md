@@ -16,10 +16,12 @@ data/final/         dataset.json (lo que consume el entrenamiento)          (Dri
 Requisito: el nombre de cada archivo (sin extension) debe ser **unico en todo el dataset**; la
 auditoria falla con un mensaje claro si no lo es.
 
-## Procedencia del dataset (completar antes de la entrega)
+## Procedencia del dataset
 
-- Origen / como se capturo: _por documentar_
-- Numero de imagenes (OK / NO_OK): _por documentar_ (lo calcula `make audit`)
-- Tipo de tejido, camara e iluminacion: _por documentar_
-- Licencia o permiso de uso y redistribucion: _por documentar_ (si las imagenes son de una
-  empresa, confirma que no se pueden publicar: este repo no las incluye)
+- **Origen:** dataset privado de imagenes de tejido textil, no incluido en este repositorio y no redistribuido.
+- **Etiquetado:** binario. `OK` (tejido sin defectos) y `NO_OK` (al menos un defecto visible).
+- **Tipos de defecto:** carreras horizontales y verticales, agujeros y manchas de aceite (todos agrupados en `NO_OK`).
+- **Tejido:** blanco, sin patron ornamental, con iluminacion y encuadre fijos.
+- **Tamano:** aproximadamente 2.200 imagenes, repartidas a partes iguales entre `OK` y `NO_OK`. La cifra final es algo menor, porque la auditoria (`make audit`) excluye las imagenes corruptas o ilegibles; el recuento exacto de cada ejecucion queda en `data/processed/manifest.csv`.
+- **Particion:** por grupos de casi-duplicados (pHash) con `StratifiedGroupKFold`, para que imagenes casi identicas nunca caigan a la vez en entrenamiento y test. El conjunto de test se reserva y se evalua una sola vez.
+- **Licencia:** las imagenes no se publican. Para reproducir el proyecto hay que usar un dataset propio con la estructura descrita arriba.
