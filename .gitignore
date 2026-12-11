@@ -1,0 +1,31 @@
+ Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Data and artefacts that must not be committed (large / licensed / private)
+data/raw/
+data/processed/
+data/final/
+models/
+reports/error_samples/
+*.safetensors
+*.pt
+*.bin
+*.db
+
+# The splits ARE versioned on purpose: they make the partition auditable.
+!data/splits/
+!data/splits/*.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
